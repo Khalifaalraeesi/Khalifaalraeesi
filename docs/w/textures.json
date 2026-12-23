@@ -1,30 +1,30 @@
 {
 "fabric": {
-"size": 0.45,
+"size": 0.271,
 "mean": [
-0.6135,
-0.6135,
-0.6135
+0.6151,
+0.6151,
+0.6151
 ],
 "x2": 1,
 "n": 1
 },
 "wood": {
-"size": 0.9,
+"size": 1.0,
 "mean": [
-0.0828,
-0.0493,
-0.0293
+0.4121,
+0.311,
+0.2317
 ],
 "x2": 1,
 "n": 1
 },
 "oakp": {
-"size": 1.6,
+"size": 1.2,
 "n": 1
 },
 "door": {
-"size": 1.1,
+"size": 2.0,
 "mean": [
 0.0632,
 0.014,
@@ -34,19 +34,19 @@
 "n": 1
 },
 "stone": {
-"size": 1.7,
+"size": 2.0,
 "n": 1
 },
 "grass": {
-"size": 2.2,
+"size": 2.0,
 "n": 1
 },
 "asphalt": {
-"size": 3,
+"size": 2.0,
 "n": 1
 },
 "plaster": {
-"size": 1.6,
+"size": 3.2,
 "mean": [
 0.2663,
 0.2663,
@@ -55,26 +55,46 @@
 "x2": 1,
 "n": 1
 },
+"tarmac": {
+"size": 3.0,
+"n": 1
+},
+"wallp": {
+"size": 1.0,
+"mean": [
+0.2711,
+0.2711,
+0.2711
+],
+"x2": 1,
+"n": 1
+},
 "floor_boq": {
-"size": 3.6
+"size": 3.6,
+"n": 1
 },
 "floor_marble": {
-"size": 4.8
+"size": 4.8,
+"n": 1
 },
 "floor_grey": {
-"size": 4.8
+"size": 4.8,
+"n": 1
 },
 "stair": {
 "size": 3
 },
 "paving": {
-"size": 3
+"size": 3,
+"n": 1
 },
 "granite": {
-"size": 6
+"size": 6,
+"n": 1
 },
 "pool": {
-"size": 1
+"size": 1,
+"n": 1
 },
 "rugA": {
 "size": 4.2
@@ -130,6 +150,18 @@
 "r": 0.275,
 "m": 0.094
 },
+"desk_lamp_arm_01": {
+"uv": 1,
+"n": 1,
+"r": 0.342,
+"m": 0.363
+},
+"dining_chair_02": {
+"uv": 1,
+"n": 1,
+"r": 0.617,
+"m": 0.013
+},
 "mid_century_lounge_chair": {
 "uv": 1,
 "n": 1,
@@ -157,6 +189,18 @@
 "uv": 1,
 "n": 1,
 "r": 0.39
+},
+"outdoor_table_chair_set_01_chair": {
+"uv": 1,
+"n": 1,
+"r": 0.542,
+"m": 0.264
+},
+"outdoor_table_chair_set_01_table": {
+"uv": 1,
+"n": 1,
+"r": 0.528,
+"m": 0.398
 },
 "potted_plant_01_leaves": {
 "uv": 1,
