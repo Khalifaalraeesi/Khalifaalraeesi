@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>جولة الفيلا الواقعية</title>
+<meta name="claude:search" content="تجوال حر واقعي ثلاثي الأبعاد داخل فيلا سكنية من طابقين وخارجها، بمنظور الشخص الأول. يمشي الزائر بين الغرف والدرج والحوش، وينقل الأثاث ويدوره ويضيفه ويحذفه، ويغير ألوان الجدران والأرضيات والأقمشة، ويفتح الستائر والأبواب والزجاج، ويبدل النهار والمساء. تتبعه صور بانورامية عالية الدقة وأسعار الخامات والملاحظات. يشبه عروض ArchViz العقارية وجولات ماتربورت.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+#addn,section[hidden]{display:none!important}
+
+:root{color-scheme:light;--ink:#1d1c1b;--plaster:#ece8e1;--white:#fbfaf7;--char:#212224;--rust:#b4431f;--sub:#5c564f;--line:#cfc8bd}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--plaster);color:var(--ink);font:400 17px/1.65 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cairo,Tajawal,Tahoma,sans-serif;line-height:1.35;margin:0;text-wrap:balance}h1{font-size:24px}h2{font-size:32px}h3{font-size:19px}p{margin:0}
+bdi{unicode-bidi:isolate}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+#tour{position:relative;height:min(86vh,900px);background:var(--char);color:var(--white);overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}#gl:active{cursor:grabbing}#gl.pick{cursor:crosshair}
+.top{position:absolute;inset-block-start:0;inset-inline:0;padding:16px 20px 44px;background:linear-gradient(#1b1c1ecc,#1b1c1e00);pointer-events:none;display:flex;justify-content:space-between;gap:16px}
+.top p{font-size:16px}
+#load{align-self:start;background:#1b1c1ee6;border-radius:8px;padding:8px 14px;font-size:16px;visibility:hidden}
+#spots,#marks{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.spot,.pin{position:absolute;left:0;top:0;pointer-events:auto;border:0;white-space:nowrap}
+.spot{background:var(--white);color:var(--ink);border-radius:99px;min-height:44px;padding:6px 18px;font-weight:700;box-shadow:0 3px 14px #0007}
+.spot:hover{background:var(--rust);color:#fff}
+.pin{background:var(--rust);color:#fff;border-radius:50% 50% 50% 0;width:44px;height:44px;font-weight:800;box-shadow:0 2px 8px #0008}
+#marks svg{position:absolute;inset:0;width:100%;height:100%}#dist{position:absolute;left:0;top:0;background:var(--rust);color:#fff;font-weight:800;border-radius:8px;padding:4px 12px;white-space:nowrap}
+#panel{position:absolute;inset-inline-start:16px;inset-block-end:16px;width:min(390px,calc(100% - 32px));background:#1f2022f2;border-radius:14px;padding:16px;display:grid;gap:14px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#393a3d;border-radius:10px;padding:4px;gap:4px}
+.seg button,.tools button{border:0;background:none;min-height:44px;border-radius:8px;font-weight:700}.seg [aria-pressed=true],.tools [aria-pressed=true]{background:var(--white);color:var(--ink)}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.tools button{background:#393a3d}
+#floors{display:grid;gap:6px}#floors button{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;text-align:start;border:2px solid transparent;background:#2d2e31;border-radius:10px;padding:6px 10px 6px 12px;line-height:1.35}
+#floors button[aria-pressed=true]{border-color:var(--white)}#floors i{width:44px;height:44px;border-radius:7px;background-size:cover}#floors b{display:block}#floors small{font-size:15px;color:#d5d0c8}#floors span:last-child{font-weight:800;white-space:nowrap}
+#rooms{display:none;overflow-x:auto;gap:8px}#rooms button{flex:none;border:0;background:#393a3d;border-radius:10px;min-height:44px;padding:6px 18px;font-weight:700}#rooms [aria-pressed=true]{background:var(--rust)}
+#cost{font-size:16px;color:#e6e1d9}#cost b{color:#fff;font-size:20px}
+#plan{position:absolute;inset-inline-end:16px;inset-block-end:16px;background:#1f2022f2;border-radius:14px;padding:12px;width:236px}#plan svg{width:100%;display:block}
+#plan rect,#plan circle.r{fill:#393a3d;stroke:#8b8780;stroke-width:.12}#plan .on{fill:var(--rust)!important}#plan [data-r]{cursor:pointer}#plan p{font-weight:700;font-size:15px}
+#note{position:absolute;inset:0;margin:auto;width:min(420px,calc(100% - 32px));height:max-content;border:0;border-radius:14px;padding:20px;background:var(--white);color:var(--ink);box-shadow:0 10px 50px #000a;z-index:5}
+#note textarea{width:100%;min-height:110px;border:2px solid var(--line);border-radius:8px;padding:10px;background:#fff;font-size:17px;margin-block:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.btn{border:0;border-radius:8px;min-height:44px;padding:6px 20px;font-weight:700;background:var(--ink);color:#fff}.btn.q{background:#e3ddd3;color:var(--ink)}
+[hidden]{display:none!important}
+#walk{position:relative;background:var(--char);color:var(--white);height:min(94vh,1000px);overflow:hidden}#walk:fullscreen{height:100vh}
+#wst{position:absolute;inset:0}#wgl{width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-4px}#wgl:active{cursor:grabbing}#wgl:focus-visible{outline:2px solid #ffffff66}
+#wtop{position:absolute;inset-block-start:0;inset-inline:0;padding:14px 20px 40px;pointer-events:none;background:linear-gradient(#1b1c1eb8,#1b1c1e00);text-shadow:0 1px 6px #000a}#wtop p{font-size:16px;max-width:60ch}
+#wload{position:absolute;inset:0;display:grid;place-content:center;gap:16px;text-align:center;background:var(--char) center/cover;padding:24px;z-index:6}#wload>div{background:#1b1c1ee0;border-radius:14px;padding:24px clamp(18px,4vw,40px);display:grid;gap:14px;max-width:620px}#wload i{display:block;height:8px;background:#46474b;border-radius:9px;overflow:hidden;direction:ltr}#wbar{display:block;height:100%;width:0;background:var(--white)}
+#wpan{position:absolute;inset-block:14px;inset-inline-start:14px;width:338px;background:#1f2022f2;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}#walk.min #wpan{inset-block-end:auto}#walk.min #wtabs,#walk.min #wbody{display:none}
+#walk .seg button{line-height:1.3;padding-inline:4px}#wtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}#wtabs button{border:0;border-radius:8px;min-height:44px;background:#393a3d;font-weight:700;padding:4px}#wtabs [aria-selected=true]{background:var(--white);color:var(--ink)}
+#wbody{overflow-y:auto;flex:1;display:grid;align-content:start;gap:8px;scrollbar-width:thin;scrollbar-color:#77736c transparent}#wbody h3{font-size:17px;margin-block-start:8px}#wbody .muted,#walk .muted{color:#d0cbc3;font-size:15px}
+.wl{display:grid;gap:5px}.wl button{border:0;border-radius:9px;background:#2d2e31;min-height:44px;text-align:start;padding:6px 14px;font-weight:700;display:flex;justify-content:space-between;gap:10px;align-items:center}.wl button:hover{background:#3b3c40}.wl [aria-current=true]{background:var(--rust)}.wl small{font-size:15px;color:#d5d0c8;font-weight:500}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.sw button{border:0;background:none;padding:4px;border-radius:9px;font-size:14px;line-height:1.3;display:grid;gap:4px;justify-items:center;align-content:start}.sw button::before{content:"";width:100%;height:36px;border-radius:7px;background:var(--c) center/cover;border:2px solid #0006}.sw [aria-pressed=true]::before{outline:3px solid var(--white);outline-offset:1px}
+#wsel{position:absolute;inset-block-end:16px;inset-inline-start:366px;inset-inline-end:16px;margin-inline:auto;width:max-content;max-width:calc(100% - 382px);background:#1f2022f2;border-radius:14px;padding:12px 14px;display:grid;gap:10px;z-index:3}#wsel .row,#wbtn{display:flex;gap:6px;flex-wrap:wrap}#wsel button,.wb{border:0;border-radius:9px;background:#393a3d;min-height:44px;padding:4px 14px;font-weight:700;color:#fff}#wsel h3{font-size:18px}.dots{display:flex;gap:7px;flex-wrap:wrap}#wsel .dots button{width:44px;height:44px;padding:0;border:2px solid #0007;border-radius:50%}#wsel .dots [aria-pressed=true]{outline:3px solid #fff;outline-offset:1px}.wparts [aria-pressed=true]{background:var(--white)!important;color:var(--ink)!important}
+#wsay{position:absolute;inset-block-start:92px;inset-inline:0;margin:auto;width:max-content;max-width:calc(100% - 32px);background:var(--white);color:var(--ink);border-radius:10px;padding:8px 18px;font-weight:700;opacity:0;transition:opacity .25s;pointer-events:none;z-index:5}#wsay.on{opacity:1}
+#wjoy{position:absolute;inset-block-end:22px;inset-inline-end:22px;width:132px;height:132px;border-radius:50%;background:#1f2022a6;border:2px solid #ffffff80;touch-action:none;display:none}#wjoy i{position:absolute;inset:0;margin:auto;width:56px;height:56px;border-radius:50%;background:var(--white)}@media(pointer:coarse){#wjoy{display:block}}
+#wbtn{position:absolute;inset-block-start:14px;inset-inline-end:14px;z-index:2}.wb{background:#1f2022f2}
+@media(max-width:900px){#walk{height:auto;overflow:visible}#wst{position:relative;height:68vh;inset:auto}#wpan{position:static;width:auto;border-radius:0}#wbody{max-height:none;overflow:visible}#wsel{inset-inline:0;inset-block-end:0;max-width:none;width:auto;border-radius:14px 14px 0 0}#walk:fullscreen #wst{height:100vh}#wbtn{inset-inline-start:14px;inset-inline-end:auto}#wsay{inset-block-start:86px!important}#walk.has #wbtn,#walk.has #wjoy{display:none}}
+section{padding:clamp(36px,5vw,68px) max(5vw,16px)}section>*{max-width:1240px;margin-inline:auto}section>h2+*{margin-block-start:22px}
+.cmp{position:relative;aspect-ratio:5/3;overflow:hidden;border-radius:12px;background:var(--char)}.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.cmp img+img{clip-path:inset(0 calc(100% - var(--c,50%)) 0 0)}
+.cmp i{position:absolute;inset-block:0;left:var(--c,50%);width:3px;background:#fff}.cmp b{position:absolute;inset-block-start:14px;background:#1f2022d9;color:#fff;border-radius:8px;padding:4px 14px}
+input[type=range]{width:100%;height:44px;accent-color:var(--rust);direction:ltr}
+.dark{background:var(--char);color:var(--white)}
+a{color:var(--rust)}
+table{width:100%;border-collapse:collapse}th,td{text-align:start;padding:12px 10px;border-block-end:1px solid var(--line);vertical-align:top}th{font-weight:800}td:first-child{font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px)}.two ul{margin:12px 0 0;padding-inline-start:22px}.two li{margin-block-end:12px}
+#list{list-style:none;padding:0;display:grid;gap:8px}#list li{display:flex;gap:12px;align-items:center;justify-content:space-between;background:#2f3033;border-radius:10px;padding:10px 16px}#list li>button:first-child{background:none;border:0;text-align:start;min-height:44px;flex:1;overflow-wrap:anywhere}#list small{font-size:15px;color:#d0cbc3;display:block}
+#list .del{background:#46474b;border:0;border-radius:8px;min-height:44px;padding:4px 16px}
+.muted{color:var(--sub)}.dark .muted{color:#d0cbc3}
+@media(max-width:900px){#plan{display:none}#rooms{display:flex}#tour{height:auto;overflow:visible}#stage{position:relative;height:62vh;overflow:hidden}#panel{position:static;width:auto;border-radius:0}.two{grid-template-columns:1fr}}
+@media(min-width:901px){#stage{position:absolute;inset:0}}
+@media(max-width:600px){body,p,li,td,th,button,textarea,.top p,#load,#floors small,#cost,#list small,.cmp b{font-size:36px!important;font-weight:600;line-height:1.5}h1{font-size:40px;font-weight:800}h2{font-size:42px}h3{font-size:39px}#cost b{font-size:40px}button,.spot{font-weight:700}
+#walk button,#wtop p,#wmsg,#wbody .muted,#walk .muted,.wl small,#wsel h3,#wbody h3,#wsay,#wload p{font-size:36px!important;font-weight:700;line-height:1.4}#wtop p{display:none}#wtabs{grid-template-columns:1fr 1fr}#wbody .sw{grid-template-columns:1fr 1fr}.sw button::before{height:64px}#wsel{max-height:62%;overflow-y:auto;padding:10px}#wsel .dots{flex-wrap:nowrap;overflow-x:auto;padding:4px}#wsel .dots button{flex:none;width:60px;height:60px}#wsel{gap:8px}#wsel h3{flex:none}#wsel .row{flex-wrap:nowrap;overflow-x:auto}#wsel .row:first-child{display:grid;grid-auto-flow:column;grid-auto-columns:max-content}#wsel .row:first-child h3{grid-row:1;grid-column:1/span 5}#wsel .row:first-child button{grid-row:2}#wsel .row:first-child button:last-child{order:-1}#wsel .row button{flex:none}#wsay{inset-block-start:70px;padding:8px 14px}#wload h1{font-size:40px}#wload{padding:10px}#wload>div{padding:16px}.wl button{flex-wrap:wrap}
+.top p{display:none}.tools,.seg{grid-template-columns:1fr;grid-auto-flow:row}#floors button{grid-template-columns:64px 1fr;padding:12px}#floors i{width:64px;height:64px;grid-row:span 2}.spot{padding:2px 16px}.pin{width:60px;height:60px}
+thead{display:none}tr{display:block;padding-block:16px;border-block-end:3px solid var(--line)}td{display:block;border:0;padding:4px 0}td:not(:first-child)::before{content:attr(data-l);display:block;color:var(--sub);font-weight:800}#list li{flex-direction:column;align-items:stretch}.cmp b{padding:0 10px}.two ul{padding-inline-start:34px}}
+</style></head><body>
+<main>
+<div id="walk"><div id="wst"><canvas id="wgl" tabindex="0" aria-label="الفيلا بالأبعاد الثلاثية. تحرك بالأسهم أو بالحروف W A S D، واسحب للنظر حولك."></canvas>
+<div id="wload" role="status"><div><h1>تجوّل داخل فيلتك</h1><p id="wmsg">تحميل نموذج الفيلا</p><i><span id="wbar"></span></i></div></div>
+<div id="wbtn"><button class="wb" id="wundo">تراجع</button><button class="wb" id="wfull">ملء الشاشة</button></div><div id="wsay" role="status"></div><div id="wjoy" aria-hidden="true"><i></i></div>
+<div id="wsel" hidden></div></div>
+<div id="wpan"><div><h2 id="wroom" style="font-size:22px">الصالة</h2></div><div class="seg" id="wmode"><button data-m="day" aria-pressed="true">نهار</button><button data-m="eve" aria-pressed="false">مساء</button></div>
+<div id="wtabs" role="tablist"><button role="tab" data-t="go">انتقال</button><button role="tab" data-t="col">ألوان</button><button role="tab" data-t="open">فتح</button><button role="tab" data-t="add">إضافة</button></div><div id="wbody"></div></div></div>
+<section style="padding-block-end:20px"><h2>صور عالية الدقة من نقاط ثابتة</h2><p class="muted">صور محسوبة بتتبع الأشعة، وهي أدق إضاءةً من التجوال الحر. الأثاث فيها ثابت. تظهر الصالة في صورة المجلس لأنهما فراغ واحد. الجلسة الدائرية وحدها في التجوال الحر.</p></section>
+<div id="tour"><div id="stage"><canvas id="gl" tabindex="0" aria-label="مشهد الجولة، اسحب للنظر حولك"></canvas><div id="marks"><svg aria-hidden="true"><line id="ln" stroke="#ff7b4e" stroke-width="4" stroke-linecap="round"/></svg><div id="dist" hidden></div></div><div id="spots"></div>
+<div class="top"><div><h3 id="name" style="font-size:24px">جولة الفيلا</h3><p id="hint">اسحب للنظر حولك، واضغط اسم المكان للانتقال إليه.</p></div><div id="load" role="status">جارٍ تحميل المشهد</div></div>
+<form id="note" hidden><h3>ملاحظة على هذا الموضع</h3><textarea id="txt" maxlength="600" aria-label="نص الملاحظة"></textarea><p id="nerr" class="muted" hidden></p><div class="row"><button class="btn">حفظ الملاحظة</button><button type="button" class="btn q" id="nx">إلغاء</button></div></form></div>
+<div id="plan"></div>
+<div id="panel"><nav id="rooms" aria-label="الغرف"></nav><div class="seg" id="mode"><button data-m="day">نهار</button><button data-m="evening">مساء</button></div><div class="seg" id="gw" aria-label="زجاج الجلسة الدائرية"><button data-g="open">الزجاج مفتوح</button><button data-g="closed">الزجاج مغلق</button></div><div id="floors"></div><p id="cost"></p><div class="tools"><button id="ruler" aria-pressed="false">قياس</button><button id="addn" aria-pressed="false">ملاحظة</button><button id="full">ملء الشاشة</button></div></div></div>
+<section><h2>الواجهة نفسها نهارًا ومساءً</h2><div><div class="cmp" id="cmp"><img src="p/front-evening.webp" alt="الواجهة الأمامية مساءً بإضاءة الكورنيش والشرائط"><img src="p/front-day.webp" alt="الواجهة الأمامية نهارًا"><i></i><b style="left:14px">نهار</b><b style="right:14px">مساء</b></div><input type="range" id="cs" min="0" max="100" value="50" aria-label="موضع الفاصل بين النهار والمساء"><p class="muted">أُخفي السور الأمامي في هاتين الصورتين فقط لإظهار الواجهة كاملة.</p></div></section>
+<section class="dark" hidden><h2>الملاحظات</h2><div><ul id="list"></ul><p id="nstate" class="muted">جارٍ تحميل الملاحظات</p></div></section>
+<section><h2>المساحات والخامات</h2><div><table><thead><tr><th>المكان</th><th>المساحة في المخطط</th><th>السيراميك، توريد</th><th>البورسلان الهندي، توريد</th><th>رخام كالاكاتا، توريد</th></tr></thead><tbody id="tb"></tbody></table>
+<p class="muted" style="margin-block-start:16px">الأسعار بالدرهم وبدون تركيب أو هدر. سعر السيراميك 25 درهمًا للمتر المربع من جدول كميات المشروع المؤرخ 6 يونيو 2020. سعرا البورسلان والرخام من دليل الموردين <a href="https://wehomein.com">wehomein.com</a>، يونيو 2026. توفر هذه الأصناف لدى مورد محدد في عجمان: بيانات غير كافية للتحقق.</p></div></section>
+<section style="background:var(--white)"><div class="two"><div><h2>ما اعتُمد من المخططات</h2><p class="muted">المرجع: مخططات <bdi>ARCH 156 FINAL</bdi>، حسب قرارك. عُدّل التجوال الحر والصور على هذا الأساس.</p><ul>
+<li><b>المجلس والصالة:</b> فراغ واحد مفتوح بلا جدار ولا باب، كما في مخطط الطابق الأرضي. نُقل جدار المجلس الشمالي والمغاسل إلى موضعها في المخطط.</li>
+<li><b>واجهة المجلس:</b> بارزة <bdi>0.55</bdi> متر أمام خط المدخل في الطابقين.</li>
+<li><b>السور:</b> الطول المعتمد <bdi>94.72</bdi> مترًا من جدول حسابات المساحات. جدول الكميات يسعّر <bdi>81</bdi> مترًا بسعر <bdi>550</bdi> درهمًا للمتر. الفرق <bdi>13.72</bdi> مترًا، ويعادل <bdi>7,546</bdi> درهمًا بالسعر نفسه.</li>
+<li><b>المسبح:</b> موجود بمقاس <bdi>9.00 × 4.55</bdi> متر كما في لوحة الموقع. مجموع بنوده <bdi>64,275</bdi> درهمًا.</li>
+<li><b>غرفة النوم الرئيسية:</b> أرضية وسقف متصلان بين البرج الدائري وبقية الغرفة.</li></ul>
+<h2 style="margin-block-start:36px">فروق ما زالت قائمة</h2><ul>
+<li><b>إجمالي العقد:</b> ملف <bdi>Excel</bdi> لجدول الكميات يضع المسبح صفرًا، وإجماليه <bdi>1,059,105</bdi> دراهم. ملف <bdi>PDF</bdi> بالتاريخ نفسه يشمل المسبح، وإجماليه <bdi>1,123,380</bdi> درهمًا.</li>
+<li><b>طول السور:</b> المخططات تذكر رقمين: <bdi>94.72</bdi> مترًا في جدول الحسابات، و<bdi>95.50</bdi> مترًا في جدول لوحة الموقع.</li>
+<li><b>بوابات السور:</b> لوحة السور تضع بوابة السيارات وسط الواجهة، وعلى جانبيها بابان للمشاة. الجولة تتبع مواضع النموذج.</li>
+<li><b>باب الجلسة الدائرية:</b> المخطط يظهر بابًا منها إلى المدخل الخارجي برمز <bdi>D02</bdi>. الجولة تضع زجاجًا ثابتًا مكانه، كما في النموذج.</li>
+<li><b>زجاج الجلسة الدائرية:</b> ثماني ضلف تُطوى بالكامل بناءً على طلبك، بدل الجدار المصمت في النموذج. يلزم اعتماد المهندس الإنشائي قبل التنفيذ. سعر الزجاج: بيانات غير كافية للتحقق.</li>
+<li><b>ملحق الخدمات:</b> كتلة مصمتة في النموذج، فلا جولة داخله.</li></ul></div>
+<div><h2>ما هو اقتراح وليس من ملفاتك</h2><ul>
+<li>تقسيم ضلف الزجاج وارتفاعها 3 أمتار، والزجاج الثابت فوقها، ولون إطاراتها.</li>
+<li>الأثاث والسجاد والستائر واللوحات والنباتات الداخلية.</li>
+<li>الأسقف المستعارة والإضاءة المخفية والثريات. جدول الكميات يسند ديكور الجبس إلى المالك.</li>
+<li>كسوة الخشب، وألوان الدهان الداخلي، ونقشة الخامات. لون السيراميك ونقشته غير محددين في الملفات.</li>
+<li>أشجار الحوش وشجيراته. أسماء النباتات المعتمدة: بيانات غير كافية للتحقق.</li></ul>
+<p class="muted" style="margin-block-start:16px">حجر الواجهة وألوانها وشرائط إضاءتها مأخوذة من صورة غلاف المخططات. الخامات المصوّرة وقطع الأثاث من مكتبة <bdi>Poly Haven</bdi> المفتوحة.</p></div></div></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),TAU=Math.PI*2,fmt=n=>Math.round(n).toLocaleString('en-US');
+// مواضع التصوير بإحداثيات النموذج: [x شرقًا، z نحو الشارع، y ارتفاعًا] وارتفاع العين عن الأرض
+const R={garden:{n:'الحوش',p:[13.9,20.3,1.05],h:1.65,look:[17,12,2.6],fl:0,go:[['hall',16.9,13.7,1.3]]},
+hall:{n:'الصالة',p:[16.9,11.75,1.55],h:1.55,look:[16.2,6,1.3],fl:1,gw:1,a:49.31,go:[['majlis',19.4,10.5,1.2],['sitting',12.6,12,1.3],['upper',16.8,3.6,1.9],['garden',16.9,13.7,1.5]]},
+majlis:{n:'المجلس',p:[20.75,10.75,1.5],h:1.5,look:[24.5,10.2,1.2],fl:1,a:48.41,go:[['hall',19.2,10.5,1.3]]},
+sitting:{n:'الجلسة الدائرية',p:[12.4,11.35,1.5],h:1.5,look:[17,11.3,1.3],fl:1,gw:1,a:27.34,go:[['hall',16.5,11.6,1.2]]},
+upper:{n:'الصالة العلوية',p:[16.9,8.6,6.04],h:1.55,look:[16.7,12.5,5.6],fl:0,a:40.12,go:[['bedroom',14.45,5.95,5.7],['hall',16.8,4.4,5.2]]},
+bedroom:{n:'غرفة النوم الرئيسية',p:[11,11.2,5.99],h:1.5,look:[13.6,11.9,5.4],fl:0,a:31.2,go:[['upper',13.72,8.9,5.8]]}};
+const F={boq:{n:'سيراميك جدول الكميات',d:'60×60 سم للعرض',lo:25,hi:25},grey:{n:'بورسلان هندي مصقول',d:'60×120 سم',lo:22,hi:45},marble:{n:'رخام كالاكاتا تركي',d:'ألواح كبيرة',lo:120,hi:280}};
+const s={r:'majlis',m:'day',f:'boq',g:'open',yaw:0,pit:0,fov:86},mem=(()=>{try{return JSON.parse(localStorage.tour||'{}')}catch{return{}}})();
+if(R[location.hash.slice(1)])s.r=location.hash.slice(1);if(mem.m)s.m=mem.m;if(F[mem.f])s.f=mem.f;if(mem.g==='closed')s.g=mem.g;
+const file=(r=s.r,m=s.m,f=s.f,g=s.g)=>`p/${r}-${m}${R[r].fl?'-'+f:''}${R[r].gw&&g==='closed'?'-closed':''}.webp`;
+// ---------- العارض ----------
+const cv=$('gl'),gl=cv.getContext('webgl',{antialias:false});
+const sh=(t,c)=>{const o=gl.createShader(t);gl.shaderSource(o,c);gl.compileShader(o);return o};let U={},tex=[null,null],mix=1,from={yaw:0,pit:0};
+if(gl){const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 v;void main(){v=a;gl_Position=vec4(a,0,1);}'));
+gl.attachShader(p,sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec2 v;uniform vec2 k;uniform vec2 c;uniform vec2 c0;uniform float mx;uniform sampler2D A,B;
+vec4 s(sampler2D t,vec2 q){vec3 d=normalize(vec3(v.x*k.x,v.y*k.y,-1.));float a=cos(q.y),b=sin(q.y);d=vec3(d.x,d.y*a-d.z*b,d.y*b+d.z*a);float lon=atan(d.x,-d.z)+q.x;return texture2D(t,vec2(fract(.5+lon/6.2831853),.5-asin(clamp(d.y,-1.,1.))/3.1415927));}
+void main(){gl_FragColor=mx>=1.?s(B,c):mix(s(A,c0),s(B,c),mx);}`));gl.linkProgram(p);gl.useProgram(p);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const a=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+for(const n of['k','c','c0','mx','A','B'])U[n]=gl.getUniformLocation(p,n);gl.uniform1i(U.A,0);gl.uniform1i(U.B,1)}
+else{$('load').textContent='هذا المتصفح لا يدعم عرض الجولة.';$('load').style.visibility='visible'}
+const upl=im=>{let src=im;const M=gl.getParameter(gl.MAX_TEXTURE_SIZE);if(im.width>M){src=document.createElement('canvas');src.width=M;src.height=M/2;src.getContext('2d').drawImage(im,0,0,M,M/2)}
+const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,src);for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);return t};
+const cache=new Map,img=u=>{if(!cache.has(u)){cache.set(u,new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=()=>{cache.delete(u);no(u)};i.src=u}));if(cache.size>9)cache.delete(cache.keys().next().value)}return cache.get(u)};
+let dirty=1,W=1,H=1,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,tick=0;
+const tan=()=>{const t=Math.tan(s.fov*Math.PI/360);return W>H?[t,t*H/W]:[t*W/H*1.15,t*1.15]};
+const dirTo=(x,z,y)=>{const p=R[s.r].p,a=x-p[0],b=z-p[1],c=y-p[2],l=Math.hypot(a,b,c);return[a/l,c/l,b/l]};
+const ang=d=>[Math.atan2(d[0],-d[2]),Math.asin(d[1])];
+const proj=d=>{const c=Math.cos(s.yaw),n=Math.sin(s.yaw),x=d[0]*c+d[2]*n,z0=-d[0]*n+d[2]*c,a=Math.cos(s.pit),b=Math.sin(s.pit),y=d[1]*a+z0*b,z=-d[1]*b+z0*a;if(z>-.08)return null;const k=tan();return[(x/-z/k[0]+1)*W/2,(1-y/-z/k[1])*H/2]};
+const unproj=(px,py)=>{const k=tan();let x=(px/W*2-1)*k[0],y=(1-py/H*2)*k[1],z=-1,l=Math.hypot(x,y,1);x/=l;y/=l;z/=l;const a=Math.cos(s.pit),b=Math.sin(s.pit),y1=y*a-z*b,z1=y*b+z*a,c=Math.cos(s.yaw),n=Math.sin(s.yaw);return[x*c-z1*n,y1,x*n+z1*c]};
+const at=(e,p)=>{if(p){e.style.visibility='visible';e.style.transform=`translate(${p[0]}px,${p[1]}px) translate(-50%,-50%)`}else e.style.visibility='hidden'};
+const draw=()=>{if(!gl||!tex[1])return;const k=tan();gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(U.k,...k);gl.uniform2f(U.c,s.yaw,s.pit);gl.uniform2f(U.c0,from.yaw,from.pit);gl.uniform1f(U.mx,mix);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex[0]||tex[1]);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tex[1]);gl.drawArrays(gl.TRIANGLES,0,3);
+for(const e of $('spots').children)at(e,proj(e.d));drawRule();const c=$('cone');if(c)c.setAttribute('transform',`translate(${R[s.r].p[0]} ${R[s.r].p[1]}) rotate(${s.yaw*180/Math.PI})`)};
+const loop=t=>{if(mix<1){mix=Math.min(1,mix+(tick?(t-tick)/520:0));dirty=1}tick=t;if(dirty){dirty=0;draw()}requestAnimationFrame(loop)};
+const size=()=>{const b=$('stage').getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=b.width;H=b.height;cv.width=W*d;cv.height=H*d;dirty=1};const ro=new ResizeObserver(size);ro.observe($('stage'));
+let job=0;const show=async move=>{const me=++job,u=file();const w=setTimeout(()=>$('load').style.visibility='visible',180);$('load').textContent='جارٍ تحميل المشهد';
+try{const i=await img(u);if(me!==job)return;from={yaw:move?move.yaw:s.yaw,pit:move?move.pit:s.pit};if(gl){if(tex[0])gl.deleteTexture(tex[0]);tex=[tex[1],upl(i)]}mix=calm||!tex[0]?1:0;if(move){s.yaw=move.to[0];s.pit=move.to[1]}ui();dirty=1;$('load').style.visibility='hidden';
+[...(R[s.r].gw?[file(s.r,s.m,s.f,s.g==='open'?'closed':'open')]:[]),file(s.r,s.m==='day'?'evening':'day'),...R[s.r].go.map(g=>file(g[0]))].slice(0,4).forEach(x=>img(x).catch(()=>{}))}
+catch{if(me===job){$('load').textContent='تعذر تحميل المشهد. أعد المحاولة.';$('load').style.visibility='visible'}}finally{clearTimeout(w)}};
+const go=r=>{if(r===s.r)return;const o={yaw:s.yaw,pit:s.pit};s.r=r;pts=[];o.to=ang(dirTo(...R[r].look));$('spots').textContent='';show(o);try{history.replaceState(null,'','#'+r)}catch{}};
+// ---------- الواجهة ----------
+$('floors').innerHTML=Object.entries(F).map(([k,f])=>`<button data-f="${k}"><i style="background-image:url(p/sw-${k}.webp)"></i><span><b>${f.n}</b><small>${f.d}</small></span><span><bdi>${f.lo===f.hi?f.lo:f.lo+'–'+f.hi}</bdi> د.إ/م²</span></button>`).join('');
+$('rooms').innerHTML=Object.entries(R).map(([k,r])=>`<button data-r="${k}">${r.n}</button>`).join('');$('rooms').onclick=e=>{const r=e.target.dataset.r;if(r)go(r)};
+const range=(a,f)=>f.lo===f.hi?fmt(a*f.lo):fmt(a*f.lo)+'–'+fmt(a*f.hi);
+$('tb').innerHTML=['hall','majlis','sitting','upper','bedroom'].map(k=>{const r=R[k];return`<tr><td>${r.n}</td><td data-l="المساحة في المخطط"><bdi>${r.a}</bdi> م²</td><td data-l="السيراميك، توريد"><bdi>${range(r.a,F.boq)}</bdi></td><td data-l="البورسلان الهندي، توريد"><bdi>${range(r.a,F.grey)}</bdi></td><td data-l="رخام كالاكاتا، توريد"><bdi>${range(r.a,F.marble)}</bdi></td></tr>`}).join('');
+$('plan').innerHTML=[['الطابق الأرضي',['garden','hall','majlis','sitting'],[[9,0,5.4,5.4],[9,5.4,4.1,3.5],[14.4,0,4.8,5.4],[13.1,5.4,6.1,8.26,'hall'],[19.2,0,7.1,5.4],[21.1,5.4,5.2,1.6],[19.2,7,7.1,7.2,'majlis']],'sitting',18],['الطابق الأول',['upper','bedroom'],[[9,0,5.4,4.4],[9,4.4,5.4,4.5],[14.4,0,4.8,5.4],[14.4,5.4,4.8,8.26,'upper'],[19.2,0,7.1,8.2],[19.2,8.2,7.1,6]],'bedroom',15.6]].map(([t,ids,rs,c,h],i)=>`<p>${t}</p><svg viewBox="7.6 -.4 19.2 ${i?16:22.4}"><g>${i?'':`<rect data-r="garden" x="7.8" y="15.6" width="18.5" height="6.2"/>`}<circle class="r" data-r="${c}" cx="11.42" cy="12.05" r="3.1"/>${rs.map(r=>`<rect ${r[4]?`data-r="${r[4]}"`:''} x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}"/>`).join('')}</g><g class="cn"></g></svg>`).join('');
+const OFF=['hall','sitting'];document.querySelectorAll('#rooms [data-r],#plan [data-r]').forEach(e=>{if(OFF.includes(e.dataset.r))e.tagName==='BUTTON'?e.remove():e.removeAttribute('data-r')});for(const k of OFF)delete R[k];for(const k in R)R[k].go=R[k].go.filter(g=>R[g[0]]);if(!R[s.r])s.r='majlis';
+const ui=()=>{const r=R[s.r];$('name').textContent=r.n;document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===s.m));document.querySelectorAll('#floors button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===s.f));$('floors').style.display=r.fl?'':'none';$('gw').style.display=r.gw?'':'none';document.querySelectorAll('#gw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===s.g));
+$('cost').innerHTML=r.fl?`توريد أرضية المكان: <b><bdi>${range(r.a,F[s.f])}</bdi></b> د.إ لمساحة <bdi>${r.a}</bdi> م²`:s.r==='garden'?'تبديل الأرضيات متاح في الصالة والمجلس والجلسة الدائرية.':`المساحة في المخطط <bdi>${r.a}</bdi> م². تبديل الأرضيات متاح في الطابق الأرضي.`;
+document.querySelectorAll('#plan [data-r]').forEach(e=>e.classList.toggle('on',e.dataset.r===s.r));document.querySelectorAll('#rooms button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===s.r));$('cone')?.remove();const g=document.querySelectorAll('#plan .cn')[r.p[2]>4?1:0];g.innerHTML='<g id="cone"><path d="M0 0L-1.9 -3.2A3.7 3.7 0 0 1 1.9 -3.2Z" fill="#fff" opacity=".55"/><circle r=".55" fill="#fff"/></g>';
+const b=$('spots');b.textContent='';for(const[k,...q]of r.go){const e=document.createElement('button');e.className='spot';e.textContent=k==='hall'&&s.r==='upper'?'النزول إلى الصالة':k==='upper'&&s.r==='hall'?'الصعود':R[k].n;e.d=dirTo(...q);e.onclick=()=>go(k);b.append(e)}
+notes.forEach((n,i)=>{if(n.room!==s.r)return;const e=document.createElement('button');e.className='pin';e.textContent=i+1;e.title=n.text;e.setAttribute('aria-label','ملاحظة: '+n.text);e.d=[n.x,n.y,n.z];e.onclick=()=>{$('hint').textContent=n.text};b.append(e)});
+try{localStorage.tour=JSON.stringify({m:s.m,f:s.f,g:s.g})}catch{}};
+$('mode').onclick=e=>{const m=e.target.dataset.m;if(m&&m!==s.m){s.m=m;ui();show()}};
+$('gw').onclick=e=>{const g=e.target.dataset.g;if(g&&g!==s.g){s.g=g;ui();show()}};
+$('floors').onclick=e=>{const f=e.target.closest('button')?.dataset.f;if(f&&f!==s.f){s.f=f;ui();show()}};
+$('plan').onclick=e=>{const r=e.target.dataset.r;if(r)go(r)};
+addEventListener('hashchange',()=>{const r=location.hash.slice(1);if(R[r])go(r)});
+$('full').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():$('tour').requestFullscreen?.();p?.catch?.(()=>{$('hint').textContent='ملء الشاشة غير متاح في هذا العرض.'});if(!p)$('hint').textContent='ملء الشاشة غير متاح في هذا العرض.'};
+// ---------- القياس على مستوى الأرض ----------
+let tool='',pts=[];const setTool=t=>{tool=tool===t?'':t;if(tool!=='r')pts=[];$('ruler').setAttribute('aria-pressed',tool==='r');$('addn').setAttribute('aria-pressed',tool==='n');cv.classList.toggle('pick',!!tool);$('hint').textContent=tool==='r'?'اضغط نقطتين على الأرض لقياس المسافة بينهما.':tool==='n'?'اضغط الموضع الذي تريد التعليق عليه.':'اسحب للنظر حولك، واضغط اسم المكان للانتقال إليه.';dirty=1};
+$('ruler').onclick=()=>setTool('r');$('addn').onclick=()=>setTool('n');
+const drawRule=()=>{const l=$('ln'),d=$('dist'),q=pts.map(proj);if(!q[0]){l.style.display='none';d.hidden=true;return}const b=q[1]||q[0];l.style.display='';l.setAttribute('x1',q[0][0]);l.setAttribute('y1',q[0][1]);l.setAttribute('x2',b[0]+.1);l.setAttribute('y2',b[1]);l.setAttribute('stroke-width',pts[1]?4:16);d.hidden=!(pts[1]&&q[1]);if(!d.hidden){const g=pts.map(p=>[p[0]*R[s.r].h/-p[1],p[2]*R[s.r].h/-p[1]]);d.textContent=Math.hypot(g[0][0]-g[1][0],g[0][1]-g[1][1]).toFixed(2)+' متر';at(d,[(q[0][0]+b[0])/2,(q[0][1]+b[1])/2-26])}};
+let spotDir=null;const tap=(x,y)=>{const d=unproj(x,y);if(tool==='r'){if(d[1]>-.09){$('hint').textContent='هذه النقطة ليست على الأرض. اختر نقطة أخفض.';return}if(pts.length>1)pts=[];pts.push(d);dirty=1}else if(tool==='n'){spotDir=d;$('note').hidden=false;$('nerr').hidden=true;$('txt').focus()}};
+const P=new Map;let mv=0,gap=0;cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);mv=0;gap=0};
+cv.onpointermove=e=>{const o=P.get(e.pointerId);if(!o)return;const dx=e.clientX-o[0],dy=e.clientY-o[1];P.set(e.pointerId,[e.clientX,e.clientY]);mv+=Math.abs(dx)+Math.abs(dy);if(P.size===2){const[a,b]=[...P.values()],g=Math.hypot(a[0]-b[0],a[1]-b[1]);if(gap)zoom(gap/g);gap=g}else{const k=2*tan()[0]/W;s.yaw-=dx*k;s.pit=Math.max(-1.4,Math.min(1.4,s.pit+dy*k))}dirty=1};
+const up=e=>{if(P.delete(e.pointerId)&&mv<7&&e.type==='pointerup'){const b=cv.getBoundingClientRect();tap(e.clientX-b.left,e.clientY-b.top)}};cv.onpointerup=up;cv.onpointercancel=up;
+const zoom=k=>{s.fov=Math.max(38,Math.min(95,s.fov*k));dirty=1};cv.addEventListener('wheel',e=>{if(e.ctrlKey||document.fullscreenElement||document.activeElement===cv){e.preventDefault();zoom(e.deltaY>0?1.06:.94)}},{passive:false});
+cv.onkeydown=e=>{const k={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];if(k){s.yaw+=k[0];s.pit=Math.max(-1.4,Math.min(1.4,s.pit+k[1]));dirty=1;e.preventDefault()}else if(e.key==='+')zoom(.9);else if(e.key==='-')zoom(1.1)};
+// ---------- الملاحظات ----------
+let notes=[],col=null;
+const list=()=>{const u=$('list');u.textContent='';notes.forEach((n,i)=>{const l=document.createElement('li'),b=document.createElement('button'),m=document.createElement('small'),x=document.createElement('button');b.textContent=(i+1)+'. '+n.text;m.textContent=(R[n.room]?.n||'')+(n.at?' · '+new Date(n.at).toLocaleDateString('ar-AE-u-nu-latn'):'');b.append(m);b.onclick=()=>{if(R[n.room]){go(n.room);$('tour').scrollIntoView({behavior:calm?'auto':'smooth'})}};x.className='del';x.textContent='حذف';x.onclick=async()=>{x.disabled=true;try{await col.doc(n.id).delete()}catch{x.disabled=false;$('nstate').textContent='تعذر حذف الملاحظة.'}};l.append(b,x);u.append(l)});$('nstate').textContent=col?(notes.length?'':'لا توجد ملاحظات بعد. اضغط زر «ملاحظة» في الجولة ثم اختر الموضع.'):'حفظ الملاحظات غير متاح في هذا العرض. افتح الصفحة وأنت مسجل الدخول.'};
+$('nx').onclick=()=>{$('note').hidden=true;spotDir=null};
+$('note').onsubmit=async e=>{e.preventDefault();const t=$('txt').value.trim(),err=m=>{$('nerr').textContent=m;$('nerr').hidden=false};if(!t)return err('اكتب نص الملاحظة أولًا.');if(!col)return err('الحفظ غير متاح في هذا العرض. لم تُحفظ الملاحظة.');const d=spotDir;
+try{await col.doc('n'+Date.now()+Math.random().toString(36).slice(2,6)).set({room:s.r,x:d[0],y:d[1],z:d[2],text:t,at:Date.now()});$('txt').value='';$('note').hidden=true;setTool('n')}catch{err('تعذر الحفظ. النص باقٍ هنا، أعد المحاولة.')}};
+$('cs').oninput=e=>$('cmp').style.setProperty('--c',e.target.value+'%');
+window.claude?.hot?.snapshot?.(()=>({r:s.r,m:s.m,f:s.f,g:s.g,yaw:s.yaw,pit:s.pit,t:$('txt').value,o:!$('note').hidden,d:spotDir}));
+const start=d=>{if(d?.r&&R[d.r]){Object.assign(s,{r:d.r,m:d.m,f:d.f,g:d.g==='closed'?'closed':'open',yaw:d.yaw,pit:d.pit});$('txt').value=d.t||'';if(d.o){spotDir=d.d;$('note').hidden=false}}else[s.yaw,s.pit]=ang(dirTo(...R[s.r].look));ui();size();show();requestAnimationFrame(loop)};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+const noDb=setTimeout(list,10000);
+(async()=>{const db=await window.claude?.use?.('db');if(!db){clearTimeout(noDb);return list()}col=db.collection('notes');col.onSnapshot(q=>{clearTimeout(noDb);notes=q.docs.map(d=>({id:d.id,...d.data()})).filter(n=>typeof n.text==='string').sort((a,b)=>a.at-b.at);list();ui();dirty=1},()=>{clearTimeout(noDb);$('nstate').textContent='تعذر تحميل الملاحظات.'})})();
+}
+</script><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}</script>
+<script type="module" src="walk-ui.js"></script>
+</body></html>

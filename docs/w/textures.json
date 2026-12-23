@@ -1,0 +1,199 @@
+{
+"fabric": {
+"size": 0.45,
+"mean": [
+0.6135,
+0.6135,
+0.6135
+],
+"x2": 1,
+"n": 1
+},
+"wood": {
+"size": 0.9,
+"mean": [
+0.0828,
+0.0493,
+0.0293
+],
+"x2": 1,
+"n": 1
+},
+"oakp": {
+"size": 1.6,
+"n": 1
+},
+"door": {
+"size": 1.1,
+"mean": [
+0.0632,
+0.014,
+0.0051
+],
+"x2": 1,
+"n": 1
+},
+"stone": {
+"size": 1.7,
+"n": 1
+},
+"grass": {
+"size": 2.2,
+"n": 1
+},
+"asphalt": {
+"size": 3,
+"n": 1
+},
+"plaster": {
+"size": 1.6,
+"mean": [
+0.2663,
+0.2663,
+0.2663
+],
+"x2": 1,
+"n": 1
+},
+"floor_boq": {
+"size": 3.6
+},
+"floor_marble": {
+"size": 4.8
+},
+"floor_grey": {
+"size": 4.8
+},
+"stair": {
+"size": 3
+},
+"paving": {
+"size": 3
+},
+"granite": {
+"size": 6
+},
+"pool": {
+"size": 1
+},
+"rugA": {
+"size": 4.2
+},
+"rugB": {
+"size": 3.6
+},
+"rugC": {
+"size": 3.2
+},
+"art1": {
+"size": 1
+},
+"art2": {
+"size": 1
+},
+"art3": {
+"size": 1
+},
+"art4": {
+"size": 1
+},
+"book_encyclopedia_set_01_cover": {
+"uv": 1,
+"n": 1,
+"r": 0.573,
+"m": 0.012
+},
+"book_encyclopedia_set_01_paper": {
+"uv": 1,
+"n": 1
+},
+"brass_vase_02": {
+"uv": 1,
+"n": 1,
+"r": 0.23,
+"m": 0.909
+},
+"ceramic_vase_01": {
+"uv": 1,
+"n": 1,
+"r": 0.148,
+"m": 0.003
+},
+"ceramic_vase_03": {
+"uv": 1,
+"n": 1,
+"r": 0.712
+},
+"coffee_table_round_01": {
+"uv": 1,
+"n": 1,
+"r": 0.275,
+"m": 0.094
+},
+"mid_century_lounge_chair": {
+"uv": 1,
+"n": 1,
+"r": 0.429,
+"m": 0.128
+},
+"modern_arm_chair_01_legs": {
+"uv": 1,
+"n": 1,
+"r": 0.656,
+"m": 0.005
+},
+"modern_arm_chair_01_pillow": {
+"uv": 1,
+"n": 1,
+"r": 0.421,
+"m": 0.003
+},
+"modern_coffee_table_02_base": {
+"uv": 1,
+"n": 1,
+"r": 0.364
+},
+"modern_coffee_table_02_wood": {
+"uv": 1,
+"n": 1,
+"r": 0.39
+},
+"potted_plant_01_leaves": {
+"uv": 1,
+"n": 1,
+"r": 0.554
+},
+"potted_plant_01_pot": {
+"uv": 1,
+"n": 1,
+"r": 0.571
+},
+"potted_plant_02_leaves": {
+"uv": 1,
+"n": 1,
+"r": 0.394
+},
+"potted_plant_02_pot": {
+"uv": 1,
+"n": 1,
+"r": 0.543
+},
+"potted_plant_04": {
+"uv": 1,
+"n": 1,
+"r": 0.507,
+"m": 0.003
+},
+"shrub_01": {
+"uv": 1,
+"n": 1,
+"r": 0.501,
+"m": 0.002
+},
+"side_table_tall_01": {
+"uv": 1,
+"n": 1,
+"r": 0.529,
+"m": 0.013
+}
+}
