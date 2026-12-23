@@ -54,6 +54,14 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 #wjoy{position:absolute;inset-block-end:22px;inset-inline-end:22px;width:132px;height:132px;border-radius:50%;background:#1f2022a6;border:2px solid #ffffff80;touch-action:none;display:none}#wjoy i{position:absolute;inset:0;margin:auto;width:56px;height:56px;border-radius:50%;background:var(--white)}@media(pointer:coarse){#wjoy{display:block}}
 #wbtn{position:absolute;inset-block-start:14px;inset-inline-end:14px;z-index:2}.wb{background:#1f2022f2}
 @media(max-width:900px){#walk{height:auto;overflow:visible}#wst{position:relative;height:68vh;inset:auto}#wpan{position:static;width:auto;border-radius:0}#wbody{max-height:none;overflow:visible}#wsel{inset-inline:0;inset-block-end:0;max-width:none;width:auto;border-radius:14px 14px 0 0}#walk:fullscreen #wst{height:100vh}#wbtn{inset-inline-start:14px;inset-inline-end:auto}#wsay{inset-block-start:86px!important}#walk.has #wbtn,#walk.has #wjoy{display:none}}
+/* زجاج شفاف للوحات فوق المشهد */
+#wpan,#wsel,.wb,#panel,#plan{background:#16171a52;-webkit-backdrop-filter:blur(7px) saturate(1.4) brightness(.68);backdrop-filter:blur(7px) saturate(1.4) brightness(.68);border:1px solid #ffffff3d;box-shadow:inset 0 1px 0 #ffffff33,0 10px 34px #0000003d}
+#wpan,#wsel,#panel,#plan{text-shadow:0 1px 2px #0009}#wpan .seg,#panel .seg{background:#ffffff14}
+#wtabs button,.wl button,#wsel button,#floors button{background:#ffffff12}.wl button:hover,#wtabs button:hover,#wsel button:hover{background:#ffffff2e}
+#wtabs [aria-selected=true]{background:var(--white);text-shadow:none}#walk [aria-pressed=true],#panel [aria-pressed=true]{text-shadow:none}.wl [aria-current=true],.wl [aria-current=true]:hover{background:#b4431fe0}
+#wbody .muted,#walk .muted,.wl small{color:#f3efe9}#wbody{scrollbar-color:#ffffff80 transparent}
+@media(max-width:900px){#wpan{background:var(--char);-webkit-backdrop-filter:none;backdrop-filter:none;border:0;box-shadow:none}}
+@media(prefers-reduced-transparency:reduce){#wpan,#wsel,.wb,#panel,#plan{background:#1f2022f2;-webkit-backdrop-filter:none;backdrop-filter:none}}
 section{padding:clamp(36px,5vw,68px) max(5vw,16px)}section>*{max-width:1240px;margin-inline:auto}section>h2+*{margin-block-start:22px}
 .cmp{position:relative;aspect-ratio:5/3;overflow:hidden;border-radius:12px;background:var(--char)}.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.cmp img+img{clip-path:inset(0 calc(100% - var(--c,50%)) 0 0)}
 .cmp i{position:absolute;inset-block:0;left:var(--c,50%);width:3px;background:#fff}.cmp b{position:absolute;inset-block-start:14px;background:#1f2022d9;color:#fff;border-radius:8px;padding:4px 14px}
