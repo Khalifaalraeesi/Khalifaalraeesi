@@ -41,6 +41,8 @@ const GLSLgrid=`uniform highp sampler3D gA,gB,gC;uniform vec4 uGr;uniform vec3 u
 vec3 gridIrr(vec3 p,vec3 n){if(uExt>.5)return max(vec3(0.),uX[0]+uX[1]*n.x+uX[2]*n.y+uX[3]*n.z);
 float b=p.y>4.45?4.:0.,h=p.y-(b>0.?4.5:0.),t=h<.9?(h-.25)/.65:h<1.8?1.+(h-.9)/.9:2.+(h-1.8)/1.4;t=clamp(t,0.,3.)+b;
 vec3 q=(vec3((p.x-uGr.x)/uGr.z,(p.z-uGr.y)/uGr.w,t)+.5)/uGn;vec4 r=texture(gA,q),g=texture(gB,q),c=texture(gC,q),m=vec4(1.,n);return max(vec3(dot(r,m),dot(g,m),dot(c,m)),vec3(0.));}`;
+// جدران المسبح: خريطة الإضاءة المحسوبة فيها فراغات صفرية عند خط الماء، فتُعوَّض بقيمة الجدار نفسه المقيسة
+const POOLF=`if(abs(vWN.y)<.5&&vWP.y<-.59){vec3 pd=vWN.z<-.5?vec3(0.157,0.165,0.173):vWN.z>.5?vec3(0.42,0.435,0.439):vWN.x>.5?vec3(0.498,0.51,0.506):vec3(0.145,0.149,0.173),pe=vWN.z<-.5?vec3(0.22,0.192,0.169):vWN.z>.5?vec3(0.216,0.196,0.216):vWN.x>.5?vec3(0.208,0.188,0.192):vec3(0.165,0.161,0.165);vec3 pk=mix(pd*pd*uSc.y,pe*pe*uSc.z,uEve);ir=vWP.y>-.72?max(ir,pk):pk*smoothstep(-.92,-.72,vWP.y);}`;
 const patch=(m,o)=>{ // o:{lm,room} للثابت أو {item:1} للمتحرك
 m.userData.u={uB0:{value:V(-1e3,-1e3,-1e3)},uB1:{value:V(1e3,1e3,1e3)},uP:{value:V(0,0,0)},uAv:{value:.3},uExt:{value:0},uX:{value:[V(0,0,0),V(0,0,0),V(0,0,0),V(0,0,0)]},uGlow:{value:0}};
 m.onBeforeCompile=s=>{Object.assign(s.uniforms,m.userData.u,G);const st=o.lm!=null;if(st){const L=LMS[o.lm],c=LSC[o.lm];Object.assign(s.uniforms,{lC:{value:L.c},lO:{value:L.o},lE:{value:L.e},uSc:{value:V(c.c,c.o,c.e)}})}
@@ -60,7 +62,7 @@ vec3 bx(vec3 r){vec3 a=(uB1-vWP)/r,b=(uB0-vWP)/r,m=max(a,b);float d=max(0.,min(m
 #if defined( RE_IndirectDiffuse )
 ${st?`vec3 c_=texture2D(lC,vL).rgb;c_*=c_*uSc.x;vec3 ir=c_;
 float op=uOpen[${o.room}];if(op>.001){vec3 o_=texture2D(lO,vL).rgb;o_*=o_*uSc.y;ir=mix(c_,o_,op);}
-if(uEve>.001){vec3 e_=texture2D(lE,vL).rgb;e_*=e_*uSc.z;ir=mix(ir,e_,uEve);}`:`vec3 wn=inverseTransformDirection(normal,viewMatrix);vec3 ir=gridIrr(vWP,wn)*vAO;${o.glow?'ir+=gridIrr(vWP,-wn)*uGlow;':''}`}
+if(uEve>.001){vec3 e_=texture2D(lE,vL).rgb;e_*=e_*uSc.z;ir=mix(ir,e_,uEve);}${o.pool?POOLF:''}`:`vec3 wn=inverseTransformDirection(normal,viewMatrix);vec3 ir=gridIrr(vWP,wn)*vAO;${o.glow?'ir+=gridIrr(vWP,-wn)*uGlow;':''}`}
 if(uDb!=2.)irradiance+=ir*PI;
 #endif
 #if defined( USE_ENVMAP ) && defined( RE_IndirectSpecular )
@@ -71,25 +73,25 @@ float so=clamp(dot(ir,vec3(.33))/uAv*1.4,.04,1.);if(uDb!=1.)radiance+=getIBLRadi
 #if defined( RE_IndirectDiffuse ) && defined( RE_IndirectSpecular )
 if(uDb==3.)gl_FragColor=vec4(all(lessThan(abs(radiance),vec3(1e5)))?0.:1.,all(lessThan(abs(irradiance),vec3(1e5)))?0.:1.,all(lessThan(abs(outgoingLight),vec3(1e5)))?0.:1.,1.);
 if(uDb==5.)gl_FragColor=vec4(diffuseColor.rgb,1.);if(uDb==6.)gl_FragColor=vec4(irradiance*.08,1.);if(uDb==7.)gl_FragColor=vec4(radiance*.25,1.);
-#endif`)};m.customProgramCacheKey=()=>(o.lm!=null?'s'+o.room+'_'+o.lm:'i'+(o.glow||0));return m};
+#endif`)};m.customProgramCacheKey=()=>(o.lm!=null?'s'+o.room+'_'+o.lm+(o.pool?'p':''):'i'+(o.glow||0));return m};
 // ---------- الوضع البسيط: لون الخامة × الإضاءة المحفوظة، وتحويل اللون داخل المظلل نفسه ----------
 const CURVE='vec3 lowTone(vec3 x){x=max(x,vec3(0.))*.62;x=clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);return pow(x,vec3(1./2.2));}';
 const lowMat=(p,o)=>{const{roughness,metalness,envMapIntensity,dithering,normalMap,normalScale,emissive,...q}=p,m=new THREE.MeshBasicMaterial(q),st=o.lm!=null;m.toneMapped=false;Object.defineProperty(m,'normalMap',{get:()=>null,set(){}});m.normalScale={set(){},copy(){}};
 m.userData.u={uB0:{value:V(0,0,0)},uB1:{value:V(0,0,0)},uP:{value:V(0,0,0)},uAv:{value:.3},uExt:{value:0},uX:{value:[V(0,0,0),V(0,0,0),V(0,0,0),V(0,0,0)]},uGlow:{value:0},uEm:{value:V(0,0,0)}};m.userData.em=emissive;
 m.onBeforeCompile=s=>{const{uX,uGlow,uEm}=m.userData.u;Object.assign(s.uniforms,{uX,uGlow,uEm,uOpen:G.uOpen,uEve:G.uEve,uXp:G.uXp});if(st){const L=LMS[o.lm],c=LSC[o.lm];Object.assign(s.uniforms,{lC:{value:L.c},lO:{value:L.o},lE:{value:L.e},uSc:{value:V(c.c,c.o,c.e)}})}
 s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>
-${st?'attribute vec2 uv1;varying vec2 vL;':'attribute vec4 ao;varying float vAO;varying vec3 vWN;'}`).replace('#include <project_vertex>',`#include <project_vertex>
-${st?'vL=uv1;':`vec3 wn_=normal;
+${o.pool?'varying vec3 vWP,vWN;':''}${st?'attribute vec2 uv1;varying vec2 vL;':'attribute vec4 ao;varying float vAO;varying vec3 vWN;'}`).replace('#include <project_vertex>',`#include <project_vertex>
+${o.pool?'vWP=(modelMatrix*vec4(transformed,1.)).xyz;vWN=mat3(modelMatrix)*normal;':''}${st?'vL=uv1;':`vec3 wn_=normal;
 #ifdef USE_INSTANCING
 wn_=mat3(instanceMatrix)*wn_;
 #endif
 vWN=mat3(modelMatrix)*wn_;vAO=ao.x;`}`);
 s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
-uniform float uEve,uXp,uGlow;uniform vec3 uEm;uniform float uOpen[15];${st?'varying vec2 vL;uniform sampler2D lC,lO,lE;uniform vec3 uSc;':'varying float vAO;varying vec3 vWN;uniform vec3 uX[4];vec3 shI(vec3 n){return max(vec3(0.),uX[0]+uX[1]*n.x+uX[2]*n.y+uX[3]*n.z);}'}
+uniform float uEve,uXp,uGlow;uniform vec3 uEm;uniform float uOpen[15];${o.pool?'varying vec3 vWP,vWN;':''}${st?'varying vec2 vL;uniform sampler2D lC,lO,lE;uniform vec3 uSc;':'varying float vAO;varying vec3 vWN;uniform vec3 uX[4];vec3 shI(vec3 n){return max(vec3(0.),uX[0]+uX[1]*n.x+uX[2]*n.y+uX[3]*n.z);}'}
 ${CURVE}`).replace('#include <tonemapping_fragment>',`
-${st?`vec3 c_=texture2D(lC,vL).rgb;vec3 ir=c_*c_*uSc.x;vec3 o_=texture2D(lO,vL).rgb;ir=mix(ir,o_*o_*uSc.y,uOpen[${o.room}]);vec3 e_=texture2D(lE,vL).rgb;ir=mix(ir,e_*e_*uSc.z,uEve);`:`vec3 n_=normalize(vWN)*(gl_FrontFacing?1.:-1.);vec3 ir=shI(n_)*vAO;${o.glow?'ir+=shI(-n_)*uGlow;':''}`}
+${st?`vec3 c_=texture2D(lC,vL).rgb;vec3 ir=c_*c_*uSc.x;vec3 o_=texture2D(lO,vL).rgb;ir=mix(ir,o_*o_*uSc.y,uOpen[${o.room}]);vec3 e_=texture2D(lE,vL).rgb;ir=mix(ir,e_*e_*uSc.z,uEve);${o.pool?POOLF:''}`:`vec3 n_=normalize(vWN)*(gl_FrontFacing?1.:-1.);vec3 ir=shI(n_)*vAO;${o.glow?'ir+=shI(-n_)*uGlow;':''}`}
 gl_FragColor=vec4(lowTone((diffuseColor.rgb*ir+uEm)*uXp),diffuseColor.a);`).replace('#include <colorspace_fragment>','')};
-m.customProgramCacheKey=()=>'low'+(st?'s'+o.room+'_'+o.lm:'i'+(o.glow||0));return m};
+m.customProgramCacheKey=()=>'low'+(st?'s'+o.room+'_'+o.lm+(o.pool?'p':''):'i'+(o.glow||0));return m};
 const mats=[],mk=(p,o)=>{const m=LOW?lowMat(p,o):patch(new THREE.MeshStandardMaterial(Object.assign({roughness:.6,metalness:0,envMapIntensity:1,dithering:true},p)),o);m.userData.o=o;mats.push(m);return m};
 const col=(a,k=1)=>new THREE.Color(a[0]*k,a[1]*k,a[2]*k);
 const rep=(t,s)=>{const q=t.clone();q.repeat.set(1/s,1/s);return q},rc=new Map,rtex=(n,s,srgb)=>{const k=n+s+srgb;if(!rc.has(k)){const b=tex(n,srgb),q=b.clone();q.version=0;q.repeat.set(1/s,1/s);q.source=b.source;rc.set(k,q);waits.push(new Promise(r=>{const f=()=>b.image?(q.needsUpdate=true,r()):b.userData.bad?r():setTimeout(f,60);f()}))}return rc.get(k)};
@@ -108,7 +110,7 @@ b.setAttribute('position',new THREE.BufferAttribute(q(g.p,3,4,g.pr,g.pl),3));b.s
 if(g.w!=null)b.setAttribute('uv1',new THREE.BufferAttribute(new Uint16Array(GB,g.w,n*2),2,true));if(g.a!=null)b.setAttribute('ao',new THREE.BufferAttribute(new Uint8Array(GB,g.a,n*4),4,true));
 b.setIndex(new THREE.BufferAttribute(n<65536?new Uint16Array(GB,g.i,g.c):new Uint32Array(GB,g.i,g.c),1));b.computeBoundingSphere();b.computeBoundingBox();return b};
 const stat=new THREE.Group;scene.add(stat);const byRoom={};
-const smat=new Map;for(const s of SC.static){const k=s.lm+'|'+s.room+'|'+s.mat;if(!smat.has(k)){const ext=s.lm===3,m=mk(matDef(s.mat),ext?{item:1}:{lm:s.lm,room:s.room});m.userData.n=s.mat;m.userData.r=s.room;if(s.mat==='cove')emi(m,.25,7);if(ext)m.userData.far=1;smat.set(k,m)}
+const smat=new Map;for(const s of SC.static){const k=s.lm+'|'+s.room+'|'+s.mat;if(!smat.has(k)){const ext=s.lm===3,m=mk(matDef(s.mat),ext?{item:1}:{lm:s.lm,room:s.room,pool:s.mat==='pool'});m.userData.n=s.mat;m.userData.r=s.room;if(s.mat==='cove')emi(m,.25,7);if(ext)m.userData.far=1;smat.set(k,m)}
 const g=geo(s.g);if(s.lm===3){g.setAttribute('ao',new THREE.BufferAttribute(new Uint8Array(s.g.n*4).fill(255),4,true))}const h=new THREE.Mesh(g,smat.get(k));h.userData={t:'s',mat:s.mat,room:s.room};h.matrixAutoUpdate=false;stat.add(h)}
 // ---------- المجسات الضوئية ----------
 const gi=PR.grid[0],ge=PR.grid[1],NN=gi.nx*gi.nz*gi.y.length;G.uGr.value.set(gi.x0,gi.z0,gi.dx,gi.dz);G.uGn.value.set(gi.nx,gi.nz,gi.y.length);
